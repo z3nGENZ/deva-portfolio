@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, FlaskConical } from "lucide-react";
 import Hero from "@/components/hero/Hero";
 import ProjectsSection from "@/components/projects/ProjectsSection";
+import GithubSection from "@/components/github/GithubSection";
 import Magnetic from "@/components/transitions/Magnetic";
 import { projects, technologies } from "@/data/projects";
 
@@ -67,6 +68,8 @@ export default function Home() {
         <SectionHead index="01" title="Selected Work" note="Five systems, all real" />
         <ProjectsSection projects={projects} limit={3} />
       </section>
+
+      <GithubSection />
 
       {/* the lab teaser */}
       <section className="hairline-t px-5 py-24 md:px-8 md:py-36" aria-labelledby="lab-h">
