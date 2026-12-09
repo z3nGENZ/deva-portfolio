@@ -270,7 +270,7 @@ export function ToolHero() {
             #050505<em>100%</em>
           </p>
         </div>
-        <div className="grp">
+        <div className="grp canvas-grp">
           <p className="g-h">Canvas</p>
           <div className="fields">
             <span><i>Layers</i>231</span>

@@ -124,7 +124,7 @@
 
 /* a tall artboard (phones, tablets held upright): the words on top, the portrait below them */
 @container (max-aspect-ratio: 4 / 5) {
-  .tl .portrait { right: 0; height: min(56cqh, 100cqw); }
+  .tl .portrait { right: 0; top: 52cqh; bottom: auto; height: 48cqh; }
   .tl .copy { top: 6cqh; translate: none; width: 88cqw; }
   .tl .name { font-size: min(19cqw, 10cqh); }
   .tl .role { margin-top: 12px; font-size: 10px; max-width: 60%; }
@@ -137,7 +137,7 @@
   .tl .role { font-size: 11.5px; max-width: none; }
   .tl .intro { display: block; }
   .tl .ctas { flex-direction: row; align-items: center; gap: 22px; }
-  .tl .portrait { height: min(54cqh, 90cqw); }
+  .tl .portrait { height: min(46cqh, 90cqw); }
 }
 
 /* phones */
@@ -153,7 +153,7 @@
   .tl .board-tag { top: -20px; }
   .tl .stage, .tl .inspect { grid-column: 1; }
   .tl .inspect { border-left: 0; border-top: 1px solid var(--line); }
-  .tl .inspect .pn-h, .tl .inspect .frame-grp, .tl .inspect .grp:last-child, .tl .inspect .g-h { display: none; }
+  .tl .inspect .pn-h, .tl .inspect .frame-grp, .tl .inspect .canvas-grp, .tl .inspect .grp:last-child, .tl .inspect .g-h { display: none; }
   .tl .inspect .grp { padding: 12px 14px; border: 0; }
   .tl .stats { flex-direction: row; justify-content: space-between; gap: 10px; }
   .tl .stats li { flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -169,7 +169,7 @@
 @media (prefers-reduced-motion: reduce) { .tl .avail i, .status i { animation: none; } }
 
 /* fixed pill nav, after the hero */
-.deva-pill { position: fixed; left: 50%; top: 18px; z-index: 50; display: flex; align-items: center; gap: 4px; padding: 6px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; background: rgba(12, 12, 12, .72); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); translate: -50% -140%; opacity: 0; transition: translate .6s cubic-bezier(.2, .8, .2, 1), opacity .4s; font: 500 11px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.deva-pill { position: fixed; left: 50%; top: 18px; z-index: 50; border-color: rgba(255, 255, 255, .22); display: flex; align-items: center; gap: 4px; padding: 6px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; background: #0c0c0c; box-shadow: 0 14px 34px rgba(0, 0, 0, .6); translate: -50% -140%; opacity: 0; transition: translate .6s cubic-bezier(.2, .8, .2, 1), opacity .4s; font: 500 11px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
 .deva-pill.on { translate: -50% 0; opacity: 1; }
 .deva-pill a { padding: 9px 14px; border-radius: 999px; white-space: nowrap; color: #9a9a96; transition: color .25s, background .25s; }
 .deva-pill a:hover { color: #f4f4f2; background: rgba(255, 255, 255, .06); }
@@ -252,3 +252,10 @@
 
 /* experiments live in dotted frames, not filled cards (P8) */
 .frame-dots { background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.3px); background-size: 22px 22px; }
+
+/* on phones the pill docks at the bottom, solid, never floating over the words being read */
+@media (max-width: 900px) {
+  .deva-pill { top: auto; bottom: calc(16px + env(safe-area-inset-bottom)); translate: -50% 160%; }
+  .deva-pill.on { translate: -50% 0; }
+  .tl.is-done .status { opacity: 0 !important; pointer-events: none; transition: opacity .5s; }
+}
