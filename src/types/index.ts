@@ -11,6 +11,8 @@ export interface Project {
   };
   tags: string[];
   cover: "grid" | "dots" | "rings" | "diag" | "scan";
+  image: string;
+  imageAlt: string;
   links: { label: string; href: string }[];
 }
 

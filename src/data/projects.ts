@@ -23,6 +23,8 @@ export const projects: Project[] = [
     },
     tags: ["Linux", "Security", "Tooling", "Education"],
     cover: "grid",
+    image: "/images/gokali.webp",
+    imageAlt: "Blueprint-style terminal window with a glowing orange cursor over topographic contour lines",
     links: [{ label: "GitHub — z3nGENZ", href: GITHUB_PROFILE }],
   },
   {
@@ -45,6 +47,8 @@ export const projects: Project[] = [
     },
     tags: ["Android", "ADB", "Go", "Python", "Rust", "Kotlin"],
     cover: "dots",
+    image: "/images/android-lab.webp",
+    imageAlt: "Cutaway of an Android phone showing glowing orange circuitry, chips and battery layers",
     links: [
       { label: "DeviceLab — GitHub", href: "https://github.com/z3nGENZ/devh-devicelab" },
       { label: "ANLR — GitHub", href: "https://github.com/z3nGENZ/Android-Native-Linux-Runtime" },
@@ -71,6 +75,8 @@ export const projects: Project[] = [
     },
     tags: ["AI Agents", "Automation", "Tooling", "Workflows"],
     cover: "rings",
+    image: "/images/keshav-ai.webp",
+    imageAlt: "Abstract AI network — a bright orange core node connected to white satellite nodes and orbit rings",
     links: [{ label: "GitHub — z3nGENZ", href: GITHUB_PROFILE }],
   },
   {
@@ -93,6 +99,8 @@ export const projects: Project[] = [
     },
     tags: ["C", "CMake", "systemd", "Linux", "Automation"],
     cover: "diag",
+    image: "/images/linux-eng.webp",
+    imageAlt: "Motherboard and CPU die from above with glowing orange circuit traces on black silicon",
     links: [
       { label: "Hardware Intelligence — GitHub", href: "https://github.com/z3nGENZ/linux-hardware-intelligence" },
     ],
@@ -117,6 +125,8 @@ export const projects: Project[] = [
     },
     tags: ["Security Research", "Auditing", "Python", "Open Source"],
     cover: "scan",
+    image: "/images/security.webp",
+    imageAlt: "Abstract shield formed by concentric radar rings with a glowing padlock core and orange sweep",
     links: [{ label: "DeviceLab — GitHub", href: "https://github.com/z3nGENZ/devh-devicelab" }],
   },
 ];

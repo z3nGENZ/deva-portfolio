@@ -4,15 +4,28 @@ import type { Project } from "@/types";
 
 export function ProjectCover({ project, tall = false }: { project: Project; tall?: boolean }) {
   return (
-    <div className={`distort cover-${project.cover} relative w-full bg-carbon ${tall ? "aspect-[16/10]" : "aspect-[16/9]"}`}>
-      <div className="distort-a absolute inset-0 flex items-center justify-center">
-        <span className="font-display text-[7rem] font-bold leading-none text-outline opacity-70 md:text-[10rem]" aria-hidden="true">
-          {project.index}
-        </span>
+    <div className={`distort cover-${project.cover} relative w-full overflow-hidden bg-carbon ${tall ? "aspect-[16/10]" : "aspect-[16/10]"}`}>
+      <div className="distort-a absolute inset-0">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export; plain img keeps full control of loading */}
+        <img
+          src={project.image}
+          alt={project.imageAlt}
+          width={1280}
+          height={800}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
       </div>
-      <div className={`distort-b cover-${project.cover} bg-panel`} aria-hidden="true" />
-      <span className="label absolute left-4 top-4 bg-void/70 px-2 py-1">{project.category}</span>
-      <span className="absolute bottom-4 right-4 h-2 w-2 bg-signal" aria-hidden="true" />
+      <div className="distort-b" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element -- decorative duplicate for the hover distortion */}
+        <img src={project.image} alt="" width={1280} height={800} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+      </div>
+      <span className="label absolute left-4 top-4 z-10 bg-void/70 px-2 py-1">{project.category}</span>
+      <span className="absolute bottom-4 right-4 z-10 font-display text-5xl font-bold leading-none text-bone/85 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]" aria-hidden="true">
+        {project.index}
+      </span>
+      <span className="absolute bottom-4 left-4 z-10 h-2 w-2 bg-signal" aria-hidden="true" />
     </div>
   );
 }

@@ -43,7 +43,7 @@ export default function Hero() {
     <section className="relative flex min-h-svh flex-col overflow-hidden" aria-label="Introduction">
       {/* 3D centerpiece */}
       <div className="absolute inset-0 md:left-[16%]">
-        <SceneBoundary fallbackLabel="Abstract crystalline form">
+        <SceneBoundary fallbackLabel="Abstract raindrop form">
           <HeroScene />
         </SceneBoundary>
       </div>
@@ -132,7 +132,7 @@ export default function Hero() {
           <span className="label flex items-center gap-2">
             Scroll to explore <ArrowDown size={12} aria-hidden="true" />
           </span>
-          <span className="label ml-auto hidden sm:block">Move your pointer — the crystal listens · Click it</span>
+          <span className="label ml-auto hidden sm:block">Move your pointer — the drop listens · Click it</span>
         </Rise>
       </div>
     </section>

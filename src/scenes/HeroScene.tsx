@@ -68,7 +68,7 @@ ${NOISE}
 void main(){
   float n = snoise(normalize(position) * 1.6 + uTime * 0.12);
   vNoise = n;
-  float amp = 0.16 + uPulse * 0.35 + uHover * 0.06;
+  float amp = 0.09 + uPulse * 0.3 + uHover * 0.04;
   vec3 displaced = position + normal * n * amp;
   vec4 mv = modelViewMatrix * vec4(displaced, 1.0);
   vNormal = normalize(normalMatrix * normal);
@@ -97,12 +97,34 @@ void main(){
 
 /* ------------------------------------------------------------------ */
 
+
+/** Iconic raindrop profile — round base tapering to a point — lathed. */
+function useTeardropGeometry(scale = 1) {
+  return useMemo(() => {
+    const profile: [number, number][] = [
+      [0.001, -1.28], [0.34, -1.2], [0.62, -1.0], [0.82, -0.68],
+      [0.92, -0.3], [0.9, 0.08], [0.79, 0.44], [0.6, 0.78],
+      [0.38, 1.07], [0.17, 1.31], [0.001, 1.55],
+    ];
+    const curve = new THREE.CatmullRomCurve3(
+      profile.map(([x, y]) => new THREE.Vector3(x, y, 0))
+    );
+    const pts = curve
+      .getPoints(56)
+      .map((p) => new THREE.Vector2(Math.max(0.001, p.x * scale), p.y * scale));
+    return new THREE.LatheGeometry(pts, 80);
+  }, [scale]);
+}
+
 function Crystal({ reduced, isMobile }: { reduced: boolean; isMobile: boolean }) {
   const group = useRef<THREE.Group>(null);
   const mat = useRef<THREE.ShaderMaterial>(null);
   const wire = useRef<THREE.Mesh>(null);
   const state = useRef({ tx: 0, ty: 0, rx: 0, ry: 0, pulse: 0, hover: 0, hoverT: 0 });
 
+  const dropGeo = useTeardropGeometry(1.12);
+  const dropWireGeo = useTeardropGeometry(1.145);
+  const dropCoreGeo = useTeardropGeometry(0.6);
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
@@ -139,7 +161,9 @@ function Crystal({ reduced, isMobile }: { reduced: boolean; isMobile: boolean })
     if (group.current) {
       group.current.rotation.y = s.ry + (reduced ? 0 : t * 0.07);
       group.current.rotation.x = s.rx + Math.sin(reduced ? 0 : t * 0.22) * 0.05;
-      group.current.position.y = Math.sin(reduced ? 0 : t * 0.6) * 0.07;
+      group.current.position.y = Math.sin(reduced ? 0 : t * 0.6) * 0.08;
+      const stretch = 1 + Math.sin(reduced ? 0 : t * 0.9) * 0.018 + s.pulse * 0.05;
+      group.current.scale.set(1 / Math.sqrt(stretch), stretch, 1 / Math.sqrt(stretch));
       const scroll = typeof window !== "undefined" ? window.scrollY / Math.max(1, window.innerHeight) : 0;
       group.current.rotation.z = scroll * 0.25;
       frame.camera.position.z = (isMobile ? 6.4 : 5.4) + Math.min(1, scroll) * 1.1;
@@ -163,17 +187,14 @@ function Crystal({ reduced, isMobile }: { reduced: boolean; isMobile: boolean })
         <sphereGeometry args={[2.3, 12, 12]} />
         <meshBasicMaterial />
       </mesh>
-      <mesh>
-        <icosahedronGeometry args={[1.45, 5]} />
+      <mesh geometry={dropGeo}>
         <shaderMaterial ref={mat} vertexShader={VERT} fragmentShader={FRAG} uniforms={uniforms} />
       </mesh>
-      <mesh ref={wire}>
-        <icosahedronGeometry args={[1.45, 1]} />
-        <meshBasicMaterial color="#f2f0ea" wireframe transparent opacity={0.13} />
+      <mesh ref={wire} geometry={dropWireGeo}>
+        <meshBasicMaterial color="#f2f0ea" wireframe transparent opacity={0.09} />
       </mesh>
-      <mesh scale={0.52}>
-        <icosahedronGeometry args={[1.45, 1]} />
-        <meshBasicMaterial color="#ff5310" wireframe transparent opacity={0.28} />
+      <mesh geometry={dropCoreGeo} position={[0, -0.12, 0]}>
+        <meshBasicMaterial color="#ff5310" wireframe transparent opacity={0.22} />
       </mesh>
     </group>
   );
@@ -182,11 +203,17 @@ function Crystal({ reduced, isMobile }: { reduced: boolean; isMobile: boolean })
 function Particles({ count, reduced }: { count: number; reduced: boolean }) {
   const ref = useRef<THREE.Points>(null);
   const positions = useMemo(() => {
+    // deterministic pseudo-random field — a pure function of the index,
+    // so the render stays pure and the starfield is stable across frames
+    const rand = (i: number, salt: number) => {
+      const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
+      return x - Math.floor(x);
+    };
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      const r = 2.6 + Math.random() * 3.6;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
+      const r = 2.6 + rand(i, 1) * 3.6;
+      const theta = rand(i, 2) * Math.PI * 2;
+      const phi = Math.acos(2 * rand(i, 3) - 1);
       arr[i * 3] = r * Math.sin(phi) * Math.cos(theta);
       arr[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
       arr[i * 3 + 2] = r * Math.cos(phi);

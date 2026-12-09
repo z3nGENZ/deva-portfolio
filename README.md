@@ -12,7 +12,7 @@ Design direction and tokens live in [DESIGN.md](./DESIGN.md).
 ## Stack
 
 - **Next.js 16** (App Router) + **TypeScript** + **React 19**
-- **Three.js / React Three Fiber** — hero crystal (custom GLSL vertex/fragment
+- **Three.js / React Three Fiber** — hero raindrop (custom GLSL vertex/fragment
   shaders), particle atmosphere, lab object scene
 - **GSAP + ScrollTrigger** — scroll reveals
 - **Framer Motion** — loader, menu overlay, page transitions, magnetic buttons
@@ -49,7 +49,7 @@ src/
   app/            routes: / /projects /experiments /about /contact
                   + layout, template (route transitions), sitemap, robots
   components/     navigation, cursor, hero, projects, transitions, footer
-  scenes/         HeroScene (GLSL crystal), LabObjectScene
+  scenes/         HeroScene (GLSL raindrop), LabObjectScene
   experiments/    the six standalone lab experiments
   data/           centralized, typed project data
   hooks/          reduced-motion / pointer hooks
