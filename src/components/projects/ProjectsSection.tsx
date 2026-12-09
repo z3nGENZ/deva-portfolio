@@ -14,14 +14,14 @@ export function ProjectCover({ project, tall = false }: { project: Project; tall
           height={800}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover grayscale contrast-[1.05]"
         />
       </div>
       <div className="distort-b" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative duplicate for the hover distortion */}
-        <img src={project.image} alt="" width={1280} height={800} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        <img src={project.image} alt="" width={1280} height={800} loading="lazy" decoding="async" className="h-full w-full object-cover grayscale contrast-[1.05]" />
       </div>
-      <span className="label absolute left-4 top-4 z-10 bg-void/70 px-2 py-1">{project.category}</span>
+      <span className="label absolute left-4 top-4 z-10 bg-void px-2 py-1">{project.category}</span>
       <span className="absolute bottom-4 right-4 z-10 font-display text-5xl font-bold leading-none text-bone/85 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]" aria-hidden="true">
         {project.index}
       </span>
@@ -46,9 +46,6 @@ export default function ProjectsSection({ projects, limit }: { projects: Project
             </Link>
           </div>
           <div className="md:col-span-5">
-            <p className="label mb-4">
-              <span className="text-signal">{project.index}</span><span className="ml-3">{project.category}</span>
-            </p>
             <h3 className="font-display text-4xl font-bold uppercase leading-[0.95] tracking-tight text-bone md:text-6xl">
               <Link href={`/projects#${project.id}`} className="transition-colors duration-200 hover:text-signal">
                 {project.title}

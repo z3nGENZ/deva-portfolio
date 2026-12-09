@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, FlaskConical } from "lucide-react";
 import { ToolHero } from "@/components/tool/ToolHero";
-import { Selection } from "@/components/tool/Selection";
-import { PillNav } from "@/components/tool/PillNav";
+import { BuildSection } from "@/components/tool/BuildSection";
+import { T } from "@/components/tool/T";
 import ProjectsSection from "@/components/projects/ProjectsSection";
 import GithubSection from "@/components/github/GithubSection";
 import Magnetic from "@/components/transitions/Magnetic";
@@ -36,13 +36,21 @@ function SectionHead({
   note: string;
 }) {
   return (
-    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3" data-reveal>
-      <h2 className="flex items-baseline gap-4 font-display text-4xl font-bold uppercase tracking-tight text-bone md:text-6xl">
-        <span className="font-mono text-sm font-medium text-signal">{index}</span>
-        {title}
-      </h2>
-      <span className="label">{note}</span>
-    </div>
+    <BuildSection label={title} className="mb-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 className="flex items-baseline gap-4 font-display text-4xl font-bold uppercase tracking-tight text-bone md:text-6xl">
+          <span className="font-mono text-sm font-medium text-signal" data-b="fade" data-label="Index" data-o="1">
+            {index}
+          </span>
+          <span data-b="type" data-label="Heading" data-o="2">
+            <T s={title} />
+          </span>
+        </h2>
+        <span className="label" data-b="fade" data-label="Note" data-o="3">
+          {note}
+        </span>
+      </div>
+    </BuildSection>
   );
 }
 
@@ -50,11 +58,9 @@ export default function Home() {
   return (
     <>
       <ToolHero />
-      <PillNav />
-      <Selection />
 
       {/* ticker */}
-      <div className="hairline-t hairline-b overflow-hidden py-4" aria-hidden="true">
+      <div className="hairline-t hairline-b overflow-hidden py-4" aria-hidden="true" data-label="Specialties">
         <div className="marquee-track flex w-max items-center gap-8 whitespace-nowrap">
           {[...TICKER, ...TICKER].map((item, i) => (
             <span key={i} className="flex items-center gap-8 font-mono text-xs uppercase tracking-[0.22em] text-fog">
@@ -69,7 +75,7 @@ export default function Home() {
         <div id="work-h" className="sr-only">
           Selected projects
         </div>
-        <SectionHead index="01" title="Selected Work" note="Five systems, all real" />
+        <SectionHead index="01" title="Selected Work" note="Five systems, all real. Hover anything, it selects." />
         <ProjectsSection projects={projects} limit={3} />
       </section>
 
@@ -79,23 +85,34 @@ export default function Home() {
 
       {/* the lab teaser */}
       <section className="hairline-t px-5 py-24 md:px-8 md:py-36" aria-labelledby="lab-h">
-        <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
-          <div>
-            <p className="label mb-4 flex items-center gap-2">
-              <FlaskConical size={13} aria-hidden="true" /> Research Playground
+        <BuildSection label="The Lab">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="label mb-4 flex items-center gap-2" data-b="fade" data-label="Label" data-o="1">
+                <FlaskConical size={13} aria-hidden="true" /> Research Playground
+              </p>
+              <h2
+                id="lab-h"
+                className="font-display text-5xl font-bold uppercase leading-[0.9] tracking-tight text-bone md:text-8xl"
+                data-b="type"
+                data-label="Heading"
+                data-o="2"
+              >
+                <T s="The " />
+                <span className="text-outline">
+                  <T s="Lab" />
+                </span>
+              </h2>
+            </div>
+            <p className="max-w-sm leading-relaxed text-fog" data-b="fade" data-label="Paragraph" data-o="3">
+              Six small machines for playing with the web itself: particles, shaders,
+              geometry, type, physics and generative art. Every one of them runs.
             </p>
-            <h2 id="lab-h" className="font-display text-5xl font-bold uppercase leading-[0.9] tracking-tight text-bone md:text-8xl">
-              The <span className="text-outline">Lab</span>
-            </h2>
           </div>
-          <p className="max-w-sm leading-relaxed text-fog">
-            Six small machines for playing with the web itself: particles, shaders,
-            geometry, type, physics and generative art. Every one of them runs.
-          </p>
-        </div>
+        </BuildSection>
         <ul className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {LAB_PREVIEW.map((exp) => (
-            <li key={exp.n} className="bg-void" data-reveal>
+            <li key={exp.n} className="bg-void" data-reveal data-label={exp.name}>
               <Link
                 href="/experiments"
                 className="group flex h-full flex-col gap-10 p-7 transition-colors duration-300 hover:bg-carbon"
@@ -120,13 +137,13 @@ export default function Home() {
       <section className="hairline-t px-5 py-24 md:px-8 md:py-36" aria-labelledby="about-h">
         <SectionHead index="02" title="The Operator" note="About DEVA" />
         <div className="grid gap-10 md:grid-cols-12">
-          <p className="font-display text-2xl font-medium leading-snug text-bone md:col-span-7 md:text-4xl" data-reveal>
+          <p className="font-display text-2xl font-medium leading-snug text-bone md:col-span-7 md:text-4xl" data-reveal data-label="Statement">
             An independent developer working where the software meets the machine.
             Linux internals, Android systems, security research and AI agents that
             do real work on real hardware.
           </p>
           <div className="md:col-span-5" data-reveal>
-            <ul className="flex flex-wrap gap-2" aria-label="Technologies">
+            <ul className="flex flex-wrap gap-2" aria-label="Technologies" data-label="Technologies">
               {technologies.map((t) => (
                 <li key={t} className="border border-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-fog">
                   {t}

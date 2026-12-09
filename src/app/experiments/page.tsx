@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/tool/PageHead";
+import { BuildSection } from "@/components/tool/BuildSection";
+import { T } from "@/components/tool/T";
 import ParticlePlayground from "@/experiments/ParticlePlayground";
 import ShaderPlayground from "@/experiments/ShaderPlayground";
 import ObjectLab from "@/experiments/ObjectLab";
@@ -10,7 +13,7 @@ import type { Experiment } from "@/types";
 export const metadata: Metadata = {
   title: "The Lab",
   description:
-    "THE LAB: six working interactive experiments by DEVA. Particles, live GLSL shaders, a 3D object laboratory, typography distortion, cursor physics and generative art.",
+    "Six working interactive experiments by DEVA: particles, live GLSL shaders, a 3D object laboratory, typography distortion, cursor physics and generative art. Every one of them runs in your browser.",
 };
 
 const EXPERIMENTS: (Experiment & { node: React.ReactNode })[] = [
@@ -66,33 +69,36 @@ const EXPERIMENTS: (Experiment & { node: React.ReactNode })[] = [
 
 export default function ExperimentsPage() {
   return (
-    <div className="px-5 pb-28 pt-32 md:px-8 md:pt-40">
-      <header data-reveal>
-        <p className="label mb-5 flex items-center gap-3">
-          <span className="pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
-          Digital research playground. All systems live.
-        </p>
-        <h1 className="font-display text-[clamp(3rem,10vw,7.5rem)] font-bold uppercase leading-[0.85] tracking-tight text-bone">
-          The <span className="text-outline">Lab</span>
-        </h1>
-        <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-fog">
-          Six experiments, each one a small working machine. Not a screenshot, not a
-          demo video. Touch them, tune them, break them. That is what they are for.
-        </p>
-      </header>
+    <div className="pb-28">
+      <PageHead
+        label="The Lab"
+        title={["The", "Lab."]}
+        sub="Six experiments, and every one of them is a small working machine. Not a screenshot, not a demo video. Touch them, tune them, break them. That is what they are for."
+        aside={[["Experiments", "06"], ["Rendering", "Canvas, WebGL"], ["Tracking", "None"]]}
+      />
 
-      <div className="mt-16 space-y-14">
+      <div className="mt-20 space-y-16 px-5 md:px-8">
         {EXPERIMENTS.map((exp) => (
-          <section key={exp.id} id={exp.id} aria-labelledby={`${exp.id}-h`} className="scroll-mt-28" data-reveal>
-            <div className="border border-line bg-panel">
-              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line px-5 py-4">
-                <h2 id={`${exp.id}-h`} className="flex items-baseline gap-3 font-display text-2xl font-bold uppercase tracking-tight text-bone md:text-3xl">
-                  <span className="font-mono text-xs font-medium text-signal">EXP.{exp.index}</span>
-                  {exp.title}
+          <section key={exp.id} id={exp.id} aria-labelledby={`${exp.id}-h`} className="scroll-mt-28" data-label={exp.title}>
+            {/* the frame tag, like the name tab above an artboard on a canvas */}
+            <div className="mb-2 flex items-baseline justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-smoke">
+              <span>Frame {exp.index}</span>
+              <span>{exp.tech}</span>
+            </div>
+            <div className="border border-line frame-dots">
+              <BuildSection label={exp.title} className="border-b border-line px-5 py-5">
+                <h2
+                  id={`${exp.id}-h`}
+                  className="font-display text-2xl font-bold uppercase tracking-tight text-bone md:text-3xl"
+                >
+                  <span className="inline-block" data-b="type" data-label="Heading" data-o="1">
+                    <T s={exp.title} />
+                  </span>
                 </h2>
-                <span className="label">{exp.tech}</span>
-              </div>
-              <p className="max-w-2xl px-5 pt-4 leading-relaxed text-fog">{exp.description}</p>
+                <p className="mt-3 max-w-2xl leading-relaxed text-fog" data-b="fade" data-label="Paragraph" data-o="2">
+                  {exp.description}
+                </p>
+              </BuildSection>
               <div className="pt-4">{exp.node}</div>
             </div>
           </section>

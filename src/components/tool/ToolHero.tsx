@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Archivo } from "next/font/google";
 import gsap from "gsap";
 import { buildScene, prepare } from "./build";
 import { T } from "./T";
+import { ToolMenu } from "./ToolMenu";
 import "./tool.css";
-
-const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 
 const NAME = ["KESHAV", "KUMAR."];
 const LOGO = "deva/";
@@ -21,7 +19,7 @@ const NAV: [string, string][] = [
 ];
 const STATS: { value: number; suffix: string; label: string; pad?: boolean }[] = [
   { value: 16, suffix: "", label: "Public repos" },
-  { value: 87, suffix: "", label: "Contributions · last year" },
+  { value: 87, suffix: "", label: "GitHub contributions" },
   { value: 4, suffix: "", label: "Flagship projects", pad: true },
 ];
 const AGENTS = 20;
@@ -67,6 +65,7 @@ export function ToolHero() {
   const [done, setDone] = useState(false);
   const [ready, setReady] = useState(false);
   const [size, setSize] = useState({ w: 0, h: 0 });
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // the Inspector shows the artboard's real size, live
   useEffect(() => {
@@ -118,7 +117,7 @@ export function ToolHero() {
 
   return (
     <section
-      className={`tl ${display.variable}${ready ? "" : " pre"}${done ? " is-done" : ""}`}
+      className={`tl${ready ? "" : " pre"}${done ? " is-done" : ""}`}
       ref={root}
       data-scene=""
       aria-label="Keshav Kumar, creative developer and systems engineer"
@@ -142,6 +141,9 @@ export function ToolHero() {
         <Link className="talk" href="/contact" data-o="8" data-b="fade" data-label="Button">
           Let&apos;s talk <span aria-hidden="true">↗</span>
         </Link>
+        <button type="button" className="menu-btn" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen} aria-haspopup="dialog">
+          Menu
+        </button>
       </header>
 
       {/* the Layers panel */}
@@ -204,9 +206,11 @@ export function ToolHero() {
           </span>
           <div className="bg-grid" aria-hidden="true" />
           <div className="portrait" data-o="3" data-b="scan" data-label="Image · 3:4">
+            <span className="obj-tag" aria-hidden="true">portrait.webp · 1402×1122</span>
             {/* eslint-disable-next-line @next/next/no-img-element -- a plain img keeps the scan reveal simple */}
             <img src="/images/portrait.webp" alt="Keshav Kumar, black and white portrait" />
           </div>
+          <span className="board-meta" aria-hidden="true">Artboard 01 · Home · Built on Linux</span>
           <div className="copy">
             <p className="hello" data-o="4" data-b="type" data-label="Text">
               <T s="Hello, I'm" />
@@ -267,6 +271,15 @@ export function ToolHero() {
           </p>
         </div>
         <div className="grp">
+          <p className="g-h">Canvas</p>
+          <div className="fields">
+            <span><i>Layers</i>231</span>
+            <span><i>Grid</i>22px</span>
+            <span><i>Zoom</i>100%</span>
+            <span><i>Agents</i>20</span>
+          </div>
+        </div>
+        <div className="grp">
           <p className="g-h">Numbers</p>
           <ul className="stats">
             {STATS.map((s) => (
@@ -280,7 +293,7 @@ export function ToolHero() {
             ))}
           </ul>
         </div>
-        <div className="grp">
+        <div className="grp mt-auto">
           <p className="g-h">Status</p>
           <span className="avail" data-o="14" data-b="fade" data-label="Badge">
             <i />
@@ -321,6 +334,7 @@ export function ToolHero() {
         </span>
       </div>
 
+      <ToolMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
       <button
         type="button"
         className={`replay${done ? " on" : ""}`}

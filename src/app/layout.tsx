@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { Archivo } from "next/font/google";
+
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 import "./globals.css";
 import Chrome from "@/components/navigation/Chrome";
 import Footer from "@/components/footer/Footer";
@@ -56,7 +59,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={archivo.variable}>
       <head>
         <meta
           httpEquiv="Content-Security-Policy"
