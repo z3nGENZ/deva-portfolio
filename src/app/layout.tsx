@@ -28,7 +28,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://deva.z3ngenz.dev"),
+  metadataBase: new URL("https://z3ngenz.github.io"),
   title: {
     default: "DEVA — Creative Developer & Systems Engineer",
     template: "%s — DEVA",
