@@ -8,9 +8,9 @@ import GenerativeArt from "@/experiments/GenerativeArt";
 import type { Experiment } from "@/types";
 
 export const metadata: Metadata = {
-  title: "The Lab — Experiments",
+  title: "The Lab | Experiments",
   description:
-    "THE LAB: six working interactive experiments by DEVA — particles, live GLSL shaders, a 3D object laboratory, typography distortion, cursor physics and generative art.",
+    "THE LAB: six working interactive experiments by DEVA. Particles, live GLSL shaders, a 3D object laboratory, typography distortion, cursor physics and generative art.",
 };
 
 const EXPERIMENTS: (Experiment & { node: React.ReactNode })[] = [
@@ -19,15 +19,15 @@ const EXPERIMENTS: (Experiment & { node: React.ReactNode })[] = [
     index: "01",
     title: "Particle Playground",
     description: "A field of drifting particles with a pointer-sized weather system. Switch the force, change the population.",
-    tech: "Canvas 2D · Pointer events",
+    tech: "Canvas 2D, pointer events",
     node: <ParticlePlayground />,
   },
   {
     id: "shader",
     index: "02",
     title: "Shader Experiment",
-    description: "A fragment shader running live on your GPU — layered sine octaves you can slow down, complicate and recolour.",
-    tech: "WebGL · GLSL",
+    description: "A fragment shader running live on your GPU: layered sine octaves you can slow down, complicate and recolour.",
+    tech: "WebGL, GLSL",
     node: <ShaderPlayground />,
   },
   {
@@ -35,7 +35,7 @@ const EXPERIMENTS: (Experiment & { node: React.ReactNode })[] = [
     index: "03",
     title: "3D Object Laboratory",
     description: "One object, dissected. Swap its geometry, strip it to wireframe, change the material, stop the spin.",
-    tech: "Three.js · React Three Fiber",
+    tech: "Three.js, React Three Fiber",
     node: <ObjectLab />,
   },
   {
@@ -43,7 +43,7 @@ const EXPERIMENTS: (Experiment & { node: React.ReactNode })[] = [
     index: "04",
     title: "Typography Distortion",
     description: "Display type with a force field. The letters of DISTORT scatter from your pointer and settle back like springs.",
-    tech: "Pointer physics · rAF springs",
+    tech: "Pointer physics, rAF springs",
     node: <TypographyDistortion />,
   },
   {
@@ -51,7 +51,7 @@ const EXPERIMENTS: (Experiment & { node: React.ReactNode })[] = [
     index: "05",
     title: "Cursor Physics",
     description: "Orbs under gravity in a box. Your pointer repels them; a click drops a new one into the arena.",
-    tech: "Canvas 2D · Newtonian toy physics",
+    tech: "Canvas 2D, Newtonian toy physics",
     node: <CursorPhysics />,
   },
   {
@@ -59,7 +59,7 @@ const EXPERIMENTS: (Experiment & { node: React.ReactNode })[] = [
     index: "06",
     title: "Generative Visual Art",
     description: "A flow field grown from a single seed. Regenerate it, recolour it, download the frame as a PNG and keep it.",
-    tech: "Seeded PRNG · Canvas 2D",
+    tech: "Seeded PRNG, Canvas 2D",
     node: <GenerativeArt />,
   },
 ];
@@ -70,13 +70,13 @@ export default function ExperimentsPage() {
       <header data-reveal>
         <p className="label mb-5 flex items-center gap-3">
           <span className="pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
-          Digital Research Playground — All Systems Live
+          Digital research playground. All systems live.
         </p>
         <h1 className="font-display text-[clamp(3rem,10vw,7.5rem)] font-bold uppercase leading-[0.85] tracking-tight text-bone">
           The <span className="text-outline">Lab</span>
         </h1>
         <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-fog">
-          Six experiments, each one a small working machine — not a screenshot, not a
+          Six experiments, each one a small working machine. Not a screenshot, not a
           demo video. Touch them, tune them, break them. That is what they are for.
         </p>
       </header>

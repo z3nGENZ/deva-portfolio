@@ -59,7 +59,7 @@ export default function Hero() {
         </Rise>
 
         <h1 className="font-display font-bold uppercase leading-[0.82] tracking-tight">
-          <span className="sr-only">DEVA — Building beyond the interface.</span>
+          <span className="sr-only">DEVA. Building beyond the interface.</span>
           <span aria-hidden="true" className="block overflow-hidden">
             <motion.span
               className="block text-[clamp(4.8rem,19vw,16rem)]"
@@ -118,9 +118,9 @@ export default function Hero() {
 
           <Rise delay={1} className="hidden md:block">
             <div className="flex flex-col items-end gap-2 text-right">
-              <span className="label">SYS.01 — Online</span>
-              <span className="label">Linux / Android / Security / AI</span>
-              <span className="label">Bihar, India — Open Source</span>
+              <span className="label">System online</span>
+              <span className="label">Linux, Android, security and AI</span>
+              <span className="label">Bihar, India. Building in the open.</span>
             </div>
           </Rise>
         </div>
@@ -132,7 +132,7 @@ export default function Hero() {
           <span className="label flex items-center gap-2">
             Scroll to explore <ArrowDown size={12} aria-hidden="true" />
           </span>
-          <span className="label ml-auto hidden sm:block">Move your pointer — the drop listens · Click it</span>
+          <span className="label ml-auto hidden sm:block">Move your pointer. The drop listens. Click it</span>
         </Rise>
       </div>
     </section>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/navigation/Nav";
 import Footer from "@/components/footer/Footer";
@@ -8,30 +7,12 @@ import Loader from "@/components/transitions/Loader";
 import SmoothScroll from "@/components/transitions/SmoothScroll";
 import ScrollReveal from "@/components/transitions/ScrollReveal";
 
-const space = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space",
-  display: "swap",
-});
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
-  display: "swap",
-});
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://deva.z3ngenz.dev"),
+  metadataBase: new URL("https://z3ngenz.github.io"),
   title: {
-    default: "DEVA — Creative Developer & Systems Engineer",
-    template: "%s — DEVA",
+    default: "DEVA | Creative Developer and Systems Engineer",
+    template: "%s | DEVA",
   },
   description:
     "DEVA is an independent creative developer and systems engineer building beyond the interface: Linux engineering, Android systems, cybersecurity research, AI agents and interactive web experiences.",
@@ -48,16 +29,16 @@ export const metadata: Metadata = {
   authors: [{ name: "DEVA" }],
   openGraph: {
     type: "website",
-    title: "DEVA — Building Beyond the Interface",
+    title: "DEVA | Building Beyond the Interface",
     description:
       "Linux engineering, Android systems, cybersecurity research, AI agents and interactive web development.",
     siteName: "DEVA",
   },
   twitter: {
     card: "summary_large_image",
-    title: "DEVA — Building Beyond the Interface",
+    title: "DEVA | Building Beyond the Interface",
     description:
-      "Independent creative developer & systems engineer. Linux · Android · Security · AI · Interactive web.",
+      "Independent creative developer & systems engineer. Linux, Android, security, AI and the interactive web.",
   },
   robots: { index: true, follow: true },
 };
@@ -66,7 +47,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${space.variable} ${inter.variable} ${jetbrains.variable}`}>
+    <html lang="en">
       <body className="grain">
         <a
           href="#main"

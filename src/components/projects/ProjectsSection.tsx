@@ -41,13 +41,13 @@ export default function ProjectsSection({ projects, limit }: { projects: Project
           className={`group grid items-center gap-8 py-12 md:grid-cols-12 md:gap-10 md:py-16 ${i > 0 ? "hairline-t" : ""}`}
         >
           <div className={`md:col-span-7 ${i % 2 === 1 ? "md:order-2" : ""}`}>
-            <Link href={`/projects#${project.id}`} data-cursor="View" aria-label={`${project.title} — case study`}>
+            <Link href={`/projects#${project.id}`} data-cursor="View" aria-label={`${project.title} case study`}>
               <ProjectCover project={project} />
             </Link>
           </div>
           <div className="md:col-span-5">
             <p className="label mb-4">
-              <span className="text-signal">{project.index}</span> — {project.category}
+              <span className="text-signal">{project.index}</span><span className="ml-3">{project.category}</span>
             </p>
             <h3 className="font-display text-4xl font-bold uppercase leading-[0.95] tracking-tight text-bone md:text-6xl">
               <Link href={`/projects#${project.id}`} className="transition-colors duration-200 hover:text-signal">

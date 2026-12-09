@@ -21,8 +21,8 @@ export default function ContactPage() {
     if (message.trim().length < 10) errs.message = "Your message needs at least 10 characters.";
     setErrors(errs);
     if (Object.keys(errs).length > 0) return;
-    const subject = encodeURIComponent(`Portfolio contact — ${name.trim()}`);
-    const body = encodeURIComponent(`${message.trim()}\n\n— ${name.trim()} (${email})`);
+    const subject = encodeURIComponent(`Portfolio contact from ${name.trim()}`);
+    const body = encodeURIComponent(`${message.trim()}\n\nFrom ${name.trim()} (${email})`);
     window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
     setSent(true);
   };
@@ -30,13 +30,13 @@ export default function ContactPage() {
   return (
     <div className="px-5 pb-28 pt-32 md:px-8 md:pt-40">
       <header data-reveal>
-        <p className="label mb-5">Transmission Channel — Open</p>
+        <p className="label mb-5">Transmission channel is open</p>
         <h1 className="font-display text-[clamp(3rem,10vw,7.5rem)] font-bold uppercase leading-[0.85] tracking-tight text-bone">
           Contact<span className="text-signal">.</span>
         </h1>
         <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-fog">
           Project ideas, systems questions, collaboration, or a bug you found in the
-          lab — the channel is open. Fastest response is email; I usually reply
+          lab. The channel is open. Fastest response is email; I usually reply
           within a day.
         </p>
       </header>
@@ -54,7 +54,7 @@ export default function ContactPage() {
           </Magnetic>
           <ul className="mt-12 space-y-px border border-line bg-line" aria-label="Social links">
             {[
-              { label: "GitHub", handle: "z3nGENZ — all the code", href: "https://github.com/z3nGENZ", Icon: FolderGit2 },
+              { label: "GitHub", handle: "z3nGENZ, all the code", href: "https://github.com/z3nGENZ", Icon: FolderGit2 },
               { label: "YouTube", handle: "AI Codder", href: "https://youtube.com/@AICodderYT", Icon: Play },
               { label: "Instagram", handle: "@_k3rex", href: "https://instagram.com/_k3rex", Icon: Camera },
             ].map(({ label, handle, href, Icon }) => (
@@ -73,7 +73,7 @@ export default function ContactPage() {
               </li>
             ))}
           </ul>
-          <p className="label mt-10">Bihar, India · Working worldwide, in the open</p>
+          <p className="label mt-10">Bihar, India. Working worldwide, in the open.</p>
         </div>
 
         <div className="lg:col-span-7" data-reveal>
@@ -112,7 +112,7 @@ export default function ContactPage() {
               </Magnetic>
               {sent && (
                 <p role="status" className="text-sm text-fog">
-                  Your email app should be open with the message ready — just press send there.
+                  Your email app should be open with the message ready. Just press send there.
                 </p>
               )}
             </div>

@@ -50,8 +50,8 @@ export default function Footer() {
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <span className="label">© 2026 DEVA — Built on Linux, in the open</span>
-          <span className="label hidden md:block">No trackers · No cookies · Just the work</span>
+          <span className="label">© 2026 DEVA. Built on Linux, in the open.</span>
+          <span className="label hidden md:block">No trackers. No cookies. Just the work.</span>
           <a
             href="#main"
             className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-fog transition-colors hover:text-signal"

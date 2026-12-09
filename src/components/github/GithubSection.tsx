@@ -141,13 +141,13 @@ export default function GithubSection() {
     <section aria-label="GitHub activity" className="hairline-t px-5 py-24 md:px-8 md:py-36">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6" data-reveal>
         <div>
-          <p className="label mb-5">SYS.02 — GitHub, Live</p>
+          <p className="label mb-5">GitHub, live</p>
           <h2 className="font-display text-5xl font-bold uppercase leading-[0.9] tracking-tight text-bone md:text-7xl">
             The Public<br />Record<span className="text-signal">.</span>
           </h2>
         </div>
         <p className="max-w-sm leading-relaxed text-fog">
-          Every commit, in the open. This diagram is pulled live from GitHub — nothing staged, nothing
+          Every commit, in the open. This diagram is pulled live from GitHub. Nothing staged, nothing
           screenshotted. When I build, it lights up.
         </p>
       </div>
@@ -155,18 +155,18 @@ export default function GithubSection() {
       <div className="grid gap-px border border-line bg-line md:grid-cols-3" data-reveal>
         <div className="bg-void p-6 md:p-8">
           <p className="label mb-3">Public Repositories</p>
-          <p className="font-display text-5xl font-bold text-bone">{repos ?? "—"}</p>
+          <p className="font-display text-5xl font-bold text-bone">{repos ?? "…"}</p>
         </div>
         <div className="bg-void p-6 md:p-8">
-          <p className="label mb-3">Contributions · Last Year</p>
-          <p className="font-display text-5xl font-bold text-bone">{total ?? "—"}</p>
+          <p className="label mb-3">Contributions in the last year</p>
+          <p className="font-display text-5xl font-bold text-bone">{total ?? "…"}</p>
         </div>
         <div className="bg-void p-6 md:p-8">
           <p className="label mb-3">Latest Signal</p>
           {signal ? (
             <p key={signalIdx} className="font-mono text-[13px] leading-relaxed text-fog">
               <span className="text-signal">▸</span> {signal.text}{" "}
-              <span className="text-smoke">· {signal.when}</span>
+              <span className="text-smoke">({signal.when})</span>
             </p>
           ) : (
             <p className="font-mono text-[13px] text-smoke">listening…</p>
@@ -183,7 +183,7 @@ export default function GithubSection() {
                   {week.map((day) => (
                     <span
                       key={day.date}
-                      title={`${day.count} contribution${day.count === 1 ? "" : "s"} · ${day.date}`}
+                      title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}
                       className="aspect-square w-full min-w-[10px]"
                       style={{ background: LEVEL_COLORS[day.level] ?? LEVEL_COLORS[0] }}
                     />
@@ -204,7 +204,7 @@ export default function GithubSection() {
           )}
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-smoke">Last 26 weeks — one square, one day</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-smoke">Last 26 weeks. One square is one day.</p>
           <p className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-smoke" aria-hidden="true">
             Less
             {LEVEL_COLORS.map((c) => (

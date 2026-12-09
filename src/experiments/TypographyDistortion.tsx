@@ -76,7 +76,7 @@ export default function TypographyDistortion() {
         ref={wrapRef}
         className="flex h-[340px] touch-none items-center justify-center overflow-hidden bg-void px-4"
         role="img"
-        aria-label="The word DISTORT in huge display type — its letters scatter away from your pointer"
+        aria-label="The word DISTORT in huge display type: its letters scatter away from your pointer"
       >
         <p aria-hidden="true" className="flex font-display text-[19vw] font-bold uppercase leading-none tracking-tight sm:text-[7.5rem] lg:text-[9rem]">
           {WORD.split("").map((ch, i) => (

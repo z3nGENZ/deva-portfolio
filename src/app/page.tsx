@@ -83,7 +83,7 @@ export default function Home() {
             </h2>
           </div>
           <p className="max-w-sm leading-relaxed text-fog">
-            Six small machines for playing with the web itself — particles, shaders,
+            Six small machines for playing with the web itself: particles, shaders,
             geometry, type, physics and generative art. Every one of them runs.
           </p>
         </div>
@@ -115,7 +115,7 @@ export default function Home() {
         <SectionHead index="02" title="The Operator" note="About DEVA" />
         <div className="grid gap-10 md:grid-cols-12">
           <p className="font-display text-2xl font-medium leading-snug text-bone md:col-span-7 md:text-4xl" data-reveal>
-            An independent developer working where the software meets the machine —
+            An independent developer working where the software meets the machine.
             Linux internals, Android systems, security research and AI agents that
             do real work on real hardware.
           </p>

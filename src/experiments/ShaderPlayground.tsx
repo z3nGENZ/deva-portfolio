@@ -129,7 +129,7 @@ export default function ShaderPlayground() {
 
   return (
     <div>
-      <canvas ref={canvasRef} className="block h-[340px] w-full bg-void" role="img" aria-label="Animated shader artwork — layered sine waves in the selected palette" />
+      <canvas ref={canvasRef} className="block h-[340px] w-full bg-void" role="img" aria-label="Animated shader artwork: layered sine waves in the selected palette" />
       <div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-line px-5 py-4">
         <label className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-fog">
           Speed {speed.toFixed(1)}

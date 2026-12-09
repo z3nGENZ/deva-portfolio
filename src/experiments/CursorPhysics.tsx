@@ -124,7 +124,7 @@ export default function CursorPhysics() {
         ref={canvasRef}
         className="block h-[340px] w-full touch-none bg-void"
         role="img"
-        aria-label="Physics arena — orbs bounce under gravity and flee your pointer; click to drop a new orb"
+        aria-label="Physics arena: orbs bounce under gravity and flee your pointer; click to drop a new orb"
       />
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-line px-5 py-4">
         <button
@@ -147,7 +147,7 @@ export default function CursorPhysics() {
         >
           Reset orbs
         </button>
-        <span className="label ml-auto">Orbs in play: {orbCount} · Click the arena to drop one</span>
+        <span className="label ml-auto">Orbs in play: {orbCount}. Click the arena to drop one</span>
       </div>
     </div>
   );

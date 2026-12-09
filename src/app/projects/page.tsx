@@ -6,20 +6,20 @@ import { projects } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Selected projects by DEVA: GoKali, Android Systems Lab, Keshav AI, Linux Engineering and the Security Research Toolkit — with full case studies.",
+    "Selected projects by DEVA: GoKali, Android Systems Lab, Keshav AI, Linux Engineering and the Security Research Toolkit, with full case studies.",
 };
 
 export default function ProjectsPage() {
   return (
     <div className="px-5 pb-28 pt-32 md:px-8 md:pt-40">
       <header data-reveal>
-        <p className="label mb-5">Archive — 2025 / 2026</p>
+        <p className="label mb-5">Archive, 2025 to 2026</p>
         <h1 className="font-display text-[clamp(3rem,10vw,7.5rem)] font-bold uppercase leading-[0.85] tracking-tight text-bone">
           Projects<span className="text-signal">.</span>
         </h1>
         <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-fog">
           Five bodies of work across Linux, Android, security and AI. Every project
-          below exists, runs, and — where it has code — is open source. No mockups,
+          below exists, runs, and, where it has code, is open source. No mockups,
           no invented metrics.
         </p>
       </header>
@@ -31,7 +31,7 @@ export default function ProjectsPage() {
             href={`#${p.id}`}
             className="border border-line px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-fog transition-colors hover:border-line-strong hover:text-bone"
           >
-            {p.index} · {p.title}
+            {p.index}. {p.title}
           </a>
         ))}
       </nav>
@@ -57,7 +57,7 @@ export default function ProjectsPage() {
             </div>
             <div className="lg:col-span-5">
               <p className="label mb-4" data-reveal>
-                <span className="text-signal">{project.index}</span> — {project.category}
+                <span className="text-signal">{project.index}</span><span className="ml-3">{project.category}</span>
               </p>
               <h2 className="font-display text-4xl font-bold uppercase leading-[0.95] tracking-tight text-bone md:text-5xl" data-reveal>
                 {project.title}
@@ -96,7 +96,7 @@ export default function ProjectsPage() {
           </div>
               {project.gallery && (
                 <div className="mt-14" data-reveal>
-                  <h3 className="label mb-5">Field Artwork — Official Posters</h3>
+                  <h3 className="label mb-5">Field artwork: the official posters</h3>
                   <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {project.gallery.map((img) => (
                       <figure

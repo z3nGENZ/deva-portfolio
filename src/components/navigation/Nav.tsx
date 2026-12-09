@@ -69,7 +69,7 @@ export default function Nav() {
         <Link
           href="/"
           className="pointer-events-auto font-display text-xl font-bold tracking-tight text-bone"
-          aria-label="DEVA — home"
+          aria-label="DEVA home page"
         >
           DEVA<span className="text-signal">.</span>
         </Link>
@@ -155,7 +155,7 @@ export default function Nav() {
               </ul>
             </nav>
             <div className="flex flex-wrap items-center justify-between gap-3 p-5 md:p-8">
-              <span className="label">Linux · Android · Security · AI</span>
+              <span className="label">Linux, Android, security and AI</span>
               <a className="label transition-colors hover:text-signal" href="mailto:z3nxyron@gmail.com">
                 z3nxyron@gmail.com
               </a>

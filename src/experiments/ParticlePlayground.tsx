@@ -113,7 +113,7 @@ export default function ParticlePlayground() {
         ref={canvasRef}
         className="block h-[340px] w-full touch-none bg-void"
         role="img"
-        aria-label="Interactive particle field — move your pointer inside to attract or repel the particles"
+        aria-label="Interactive particle field: move your pointer inside to attract or repel the particles"
       />
       <div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-line px-5 py-4">
         <div className="flex items-center gap-2" role="group" aria-label="Pointer force mode">

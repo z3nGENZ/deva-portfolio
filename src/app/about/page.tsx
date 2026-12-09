@@ -6,14 +6,14 @@ import { technologies } from "@/data/projects";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About DEVA — an independent creative developer and systems engineer working across Linux, Android, cybersecurity and AI.",
+    "About DEVA, an independent creative developer and systems engineer working across Linux, Android, cybersecurity and AI.",
 };
 
 const PATH = [
   {
     n: "01",
     title: "Modding & curiosity",
-    text: "It started with Android modding — rooting phones, building modules, retheming apps — and the question underneath all of it: how does this machine actually work?",
+    text: "It started with Android modding: rooting phones, building modules, retheming apps. And the question underneath all of it: how does this machine actually work?",
   },
   {
     n: "02",
@@ -28,7 +28,7 @@ const PATH = [
   {
     n: "04",
     title: "Creative engineering",
-    text: "DEVA is where the two halves meet — the systems discipline and the urge to make interfaces that feel alive. This site, its crystal and its lab are part of the same practice.",
+    text: "DEVA is where the two halves meet: the systems discipline and the urge to make interfaces that feel alive. This site, its raindrop and its lab are part of the same practice.",
   },
 ];
 
@@ -39,7 +39,7 @@ const PRINCIPLES = [
   },
   {
     title: "Ship in the open",
-    text: "Open source by default — code, releases and even the dashboards are public, so the work can be checked by anyone.",
+    text: "Open source by default. Code, releases and even the dashboards are public, so the work can be checked by anyone.",
   },
   {
     title: "The machine is the material",
@@ -61,7 +61,7 @@ export default function AboutPage() {
         </h1>
         <p className="mt-8 max-w-2xl text-[17px] leading-relaxed text-fog">
           DEVA is the working name of an independent developer and systems engineer
-          based in India — a Class of 2027 student who spends his nights in the
+          based in India. A Class of 2027 student who spends his nights in the
           terminal and his releases in public. The work spans Linux engineering,
           Android systems development, cybersecurity research, AI agents and
           interactive web development.
@@ -111,7 +111,7 @@ export default function AboutPage() {
         <p className="mt-8 max-w-2xl leading-relaxed text-fog" data-reveal>
           Current obsessions: making phones run real Linux, AI agents that operate
           real machines responsibly, and interfaces that treat motion as a language.
-          Everything is open source — the repositories are the resume.
+          Everything is open source. The repositories are the resume.
         </p>
         <div className="mt-10" data-reveal>
           <Link
