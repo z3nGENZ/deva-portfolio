@@ -23,11 +23,11 @@ One accent only. Everything else is light on dark.
 
 ## Typography
 
-- **Display:** Space Grotesk 500–700 — headlines, the DEVA wordmark.
+- **Display:** SF Pro Display (iOS system stack) 500–700 — headlines, the DEVA wordmark.
   Scale (fluid): hero `clamp(4.5rem, 17vw, 15rem)`, H1 `clamp(2.75rem, 8vw, 6.5rem)`,
   H2 `clamp(2rem, 5vw, 3.75rem)`, project titles `clamp(2.25rem, 6vw, 4.5rem)`.
 - **Body:** Inter 400–600 — base 16–18px, line-height 1.65.
-- **Mono:** JetBrains Mono 400–500 — technical labels, metadata, navigation
+- **Mono:** SF Mono (iOS system stack) 400–500 — technical labels, metadata, navigation
   metadata. 11–12px, uppercase, letter-spacing .18em.
 
 ## Spacing & layout
