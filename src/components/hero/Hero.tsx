@@ -1,17 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import SceneBoundary from "@/components/SceneBoundary";
 import Magnetic from "@/components/transitions/Magnetic";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-
-const HeroScene = dynamic(() => import("@/scenes/HeroScene"), {
-  ssr: false,
-  loading: () => <div className="h-full w-full bg-void" aria-hidden="true" />,
-});
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -41,14 +34,31 @@ function Rise({
 export default function Hero() {
   return (
     <section className="relative flex min-h-svh flex-col overflow-hidden" aria-label="Introduction">
-      {/* 3D centerpiece */}
-      <div className="absolute inset-0 md:left-[16%]">
-        <SceneBoundary fallbackLabel="Abstract raindrop form">
-          <HeroScene />
-        </SceneBoundary>
+      {/* backdrop: fine grid, a soft signal glow, and a slow pulse ring */}
+      <div
+        className="absolute inset-0"
+        aria-hidden="true"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(242,240,234,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(242,240,234,0.045) 1px, transparent 1px)",
+          backgroundSize: "72px 72px",
+          maskImage: "radial-gradient(ellipse 90% 70% at 70% 30%, black 30%, transparent 75%)",
+          WebkitMaskImage: "radial-gradient(ellipse 90% 70% at 70% 30%, black 30%, transparent 75%)",
+        }}
+      />
+      <div
+        className="absolute inset-0"
+        aria-hidden="true"
+        style={{
+          background:
+            "radial-gradient(560px 560px at 78% 32%, rgba(255,83,16,0.16), transparent 65%), radial-gradient(900px 500px at 85% 110%, rgba(255,83,16,0.07), transparent 60%)",
+        }}
+      />
+      <div className="pointer-events-none absolute right-[8%] top-[16%] hidden md:block" aria-hidden="true">
+        <span className="block h-64 w-64 rounded-full border border-line" />
+        <span className="absolute inset-10 block rounded-full border border-line" />
+        <span className="absolute inset-0 m-auto block h-2.5 w-2.5 rounded-full bg-signal" />
       </div>
-      {/* legibility gradient */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-void via-void/35 to-transparent" aria-hidden="true" />
 
       <div className="relative z-10 flex flex-1 flex-col justify-end px-5 pb-10 pt-28 md:px-8 md:pb-12">
         <Rise delay={0.15}>
@@ -132,7 +142,7 @@ export default function Hero() {
           <span className="label flex items-center gap-2">
             Scroll to explore <ArrowDown size={12} aria-hidden="true" />
           </span>
-          <span className="label ml-auto hidden sm:block">Move your pointer. The drop listens. Click it</span>
+          <span className="label ml-auto hidden sm:block">Built on Linux. Shipped in the open.</span>
         </Rise>
       </div>
     </section>

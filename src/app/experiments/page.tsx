@@ -8,7 +8,7 @@ import GenerativeArt from "@/experiments/GenerativeArt";
 import type { Experiment } from "@/types";
 
 export const metadata: Metadata = {
-  title: "The Lab | Experiments",
+  title: "The Lab",
   description:
     "THE LAB: six working interactive experiments by DEVA. Particles, live GLSL shaders, a 3D object laboratory, typography distortion, cursor physics and generative art.",
 };

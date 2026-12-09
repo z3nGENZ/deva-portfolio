@@ -31,6 +31,11 @@ export default function Footer() {
               <p className="label mb-4">Elsewhere</p>
               <ul className="space-y-2.5 text-[15px] text-fog">
                 <li>
+                  <a className="flex items-center gap-2 transition-colors hover:text-bone" href="mailto:z3nxyron@gmail.com">
+                    Email <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
                   <a className="flex items-center gap-2 transition-colors hover:text-bone" href="https://github.com/z3nGENZ" target="_blank" rel="noopener noreferrer">
                     GitHub <ArrowUpRight size={13} aria-hidden="true" />
                   </a>
@@ -50,7 +55,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <span className="label">© 2026 DEVA. Built on Linux, in the open.</span>
+          <span className="label">© <span suppressHydrationWarning>{new Date().getFullYear()}</span> DEVA. Built on Linux, in the open.</span>
           <span className="label hidden md:block">No trackers. No cookies. Just the work.</span>
           <a
             href="#main"

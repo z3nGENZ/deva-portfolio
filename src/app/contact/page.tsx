@@ -1,7 +1,8 @@
 "use client";
 
+
 import { useState } from "react";
-import { ArrowUpRight, Camera, FolderGit2, Mail, Play } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Camera, FolderGit2, Mail, Play } from "lucide-react";
 import Magnetic from "@/components/transitions/Magnetic";
 
 const EMAIL = "z3nxyron@gmail.com";
@@ -111,9 +112,13 @@ export default function ContactPage() {
                 </button>
               </Magnetic>
               {sent && (
-                <p role="status" className="text-sm text-fog">
-                  Your email app should be open with the message ready. Just press send there.
-                </p>
+                <div role="status" className="flex items-start gap-3 border border-line bg-panel p-4">
+                  <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-signal" aria-hidden="true" />
+                  <p className="text-sm leading-relaxed text-fog">
+                    <span className="font-medium text-bone">Almost done.</span> Your email app should
+                    now be open with the message ready to go. Just press send there and I will get it.
+                  </p>
+                </div>
               )}
             </div>
           </form>

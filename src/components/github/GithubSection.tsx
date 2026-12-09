@@ -175,16 +175,16 @@ export default function GithubSection() {
       </div>
 
       <div className="mt-px border border-t-0 border-line bg-void p-6 md:p-8" data-reveal>
-        <div className="overflow-x-auto pb-2">
+        <div className="pb-2">
           {weeks.length > 0 ? (
-            <div className="flex min-w-[640px] gap-[3px]" role="img" aria-label={`GitHub contribution diagram: ${total ?? ""} contributions in the last year`}>
+            <div className="flex gap-[2px] sm:gap-[3px]" role="img" aria-label={`GitHub contribution diagram: ${total ?? ""} contributions in the last year`}>
               {weeks.map((week, wi) => (
                 <div key={wi} className="flex flex-1 flex-col gap-[3px]">
                   {week.map((day) => (
                     <span
                       key={day.date}
                       title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`}
-                      className="aspect-square w-full min-w-[10px]"
+                      className="aspect-square w-full"
                       style={{ background: LEVEL_COLORS[day.level] ?? LEVEL_COLORS[0] }}
                     />
                   ))}
@@ -192,11 +192,11 @@ export default function GithubSection() {
               ))}
             </div>
           ) : (
-            <div className="flex min-w-[640px] gap-[3px]" aria-hidden="true">
+            <div className="flex gap-[2px] sm:gap-[3px]" aria-hidden="true">
               {Array.from({ length: 26 }).map((_, wi) => (
                 <div key={wi} className="flex flex-1 flex-col gap-[3px]">
                   {Array.from({ length: 7 }).map((_, di) => (
-                    <span key={di} className="aspect-square w-full min-w-[10px]" style={{ background: LEVEL_COLORS[0] }} />
+                    <span key={di} className="aspect-square w-full" style={{ background: LEVEL_COLORS[0] }} />
                   ))}
                 </div>
               ))}

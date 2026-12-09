@@ -85,7 +85,7 @@ export default function Nav() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-haspopup="dialog"
-              className="border border-line-strong bg-void/60 px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-bone backdrop-blur transition-colors duration-200 hover:bg-bone hover:text-void"
+              className="border border-line-strong bg-void/60 px-6 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-bone backdrop-blur transition-colors duration-200 hover:bg-bone hover:text-void"
             >
               Menu
             </button>

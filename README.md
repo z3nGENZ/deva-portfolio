@@ -2,7 +2,7 @@
 
 An original, experimental interactive portfolio for **DEVA**, independent
 creative developer & systems engineer. A full-screen WebGL hero with a
-custom-shader crystal, a corner-navigation system with a full-screen overlay
+a type-led hero with a CSS grid backdrop, a corner-navigation system with a full-screen overlay
 menu, a case-study project archive, and **THE LAB** — six working interactive
 experiments (particles, live GLSL, a 3D object laboratory, typography
 distortion, cursor physics, generative art).
@@ -12,7 +12,7 @@ Design direction and tokens live in [DESIGN.md](./DESIGN.md).
 ## Stack
 
 - **Next.js 16** (App Router) + **TypeScript** + **React 19**
-- **Three.js / React Three Fiber** — hero raindrop (custom GLSL vertex/fragment
+- **Three.js / React Three Fiber** — the Lab object laboratory (custom GLSL vertex/fragment
   shaders), particle atmosphere, lab object scene
 - **GSAP + ScrollTrigger** — scroll reveals
 - **Framer Motion** — loader, menu overlay, page transitions, magnetic buttons
@@ -49,7 +49,7 @@ src/
   app/            routes: / /projects /experiments /about /contact
                   + layout, template (route transitions), sitemap, robots
   components/     navigation, cursor, hero, projects, transitions, footer
-  scenes/         HeroScene (GLSL raindrop), LabObjectScene
+  scenes/         LabObjectScene (the Lab 3D object laboratory)
   experiments/    the six standalone lab experiments
   data/           centralized, typed project data
   hooks/          reduced-motion / pointer hooks
