@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, FlaskConical } from "lucide-react";
-import Hero from "@/components/hero/Hero";
+import { ToolHero } from "@/components/tool/ToolHero";
+import { Selection } from "@/components/tool/Selection";
+import { PillNav } from "@/components/tool/PillNav";
 import ProjectsSection from "@/components/projects/ProjectsSection";
 import GithubSection from "@/components/github/GithubSection";
 import Magnetic from "@/components/transitions/Magnetic";
@@ -47,7 +49,9 @@ function SectionHead({
 export default function Home() {
   return (
     <>
-      <Hero />
+      <ToolHero />
+      <PillNav />
+      <Selection />
 
       {/* ticker */}
       <div className="hairline-t hairline-b overflow-hidden py-4" aria-hidden="true">
@@ -61,7 +65,7 @@ export default function Home() {
       </div>
 
       {/* selected projects */}
-      <section className="px-5 py-24 md:px-8 md:py-36" aria-labelledby="work-h">
+      <section id="work" className="px-5 py-24 md:px-8 md:py-36" aria-labelledby="work-h" data-label="Selected work">
         <div id="work-h" className="sr-only">
           Selected projects
         </div>
@@ -69,7 +73,9 @@ export default function Home() {
         <ProjectsSection projects={projects} limit={3} />
       </section>
 
-      <GithubSection />
+      <div id="github" data-label="GitHub, live">
+        <GithubSection />
+      </div>
 
       {/* the lab teaser */}
       <section className="hairline-t px-5 py-24 md:px-8 md:py-36" aria-labelledby="lab-h">

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Nav from "@/components/navigation/Nav";
+import Chrome from "@/components/navigation/Chrome";
 import Footer from "@/components/footer/Footer";
 import Cursor from "@/components/cursor/Cursor";
-import Loader from "@/components/transitions/Loader";
 import SmoothScroll from "@/components/transitions/SmoothScroll";
 import ScrollReveal from "@/components/transitions/ScrollReveal";
 
@@ -74,8 +73,7 @@ export default function RootLayout({
         </a>
         <SmoothScroll />
         <Cursor />
-        <Loader />
-        <Nav />
+        <Chrome />
         <ScrollReveal />
         <main id="main">{children}</main>
         <Footer />

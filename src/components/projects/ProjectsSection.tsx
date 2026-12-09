@@ -35,7 +35,7 @@ export default function ProjectsSection({ projects, limit }: { projects: Project
   return (
     <div>
       {list.map((project, i) => (
-        <article
+        <article data-label="Project"
           key={project.id}
           data-reveal
           className={`group grid items-center gap-8 py-12 md:grid-cols-12 md:gap-10 md:py-16 ${i > 0 ? "hairline-t" : ""}`}
