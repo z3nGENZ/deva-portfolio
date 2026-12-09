@@ -1,9 +1,12 @@
-# DEVA — Design System (Part 01)
+# DEVA — Design System
 
 An original identity for DEVA, an independent creative developer & systems
-engineer. Direction: experimental digital art, immersive 3D, cinematic
-transitions, minimal but expressive interface. Inspired by the *ambition* of
-creative-technology studios — never copied from any of them.
+engineer. Direction (v9, the clean redesign): restraint. One quiet
+navigation bar, very large typography, generous space, hairline rules, and
+a single accent. Nothing floats over the content, nothing performs, and
+every element has to earn its place. Earlier experimental directions
+(immersive 3D heroes, design-tool chrome) were built, judged, and retired;
+the history lives in [CHANGELOG.md](./CHANGELOG.md).
 
 ## Color tokens
 
@@ -23,12 +26,14 @@ One accent only. Everything else is light on dark.
 
 ## Typography
 
-- **Display:** SF Pro Display (iOS system stack) 500–700 — headlines, the DEVA wordmark.
-  Scale (fluid): hero `clamp(4.5rem, 17vw, 15rem)`, H1 `clamp(2.75rem, 8vw, 6.5rem)`,
-  H2 `clamp(2rem, 5vw, 3.75rem)`, project titles `clamp(2.25rem, 6vw, 4.5rem)`.
-- **Body:** Inter 400–600 — base 16–18px, line-height 1.65.
-- **Mono:** SF Mono (iOS system stack) 400–500 — technical labels, metadata, navigation
-  metadata. 11–12px, uppercase, letter-spacing .18em.
+- **Display:** Archivo (variable, width axis set condensed around 70) 700–900 —
+  the only display voice: the hero name, page titles, section heads, card titles.
+  Scale (fluid): hero `clamp(4.2rem, 14.5vw, 13rem)`, page titles
+  `clamp(3.4rem, 10vw, 9rem)`, section heads up to `3.75rem`.
+- **Body:** the iOS system stack (-apple-system, SF Pro Text, Segoe UI, Roboto)
+  400–600 — base 16–17px, line-height 1.6.
+- **Mono:** the SF Mono system stack 400–500 — small labels and metadata only.
+  10.5–12px, uppercase, letter-spacing .14–.2em.
 
 ## Spacing & layout
 
