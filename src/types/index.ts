@@ -1,3 +1,10 @@
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  caption: string;
+  wide?: boolean;
+}
+
 export interface Project {
   id: string;
   index: string;
@@ -14,6 +21,7 @@ export interface Project {
   image: string;
   imageAlt: string;
   links: { label: string; href: string }[];
+  gallery?: GalleryImage[];
 }
 
 export interface Experiment {

@@ -60,9 +60,6 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div aria-hidden="true" className="pointer-events-none select-none px-2 text-center font-display text-[24vw] font-bold leading-[0.78] tracking-tight text-outline opacity-40">
-        DEVA
-      </div>
     </footer>
   );
 }

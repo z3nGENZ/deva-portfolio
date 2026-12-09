@@ -47,8 +47,14 @@ export const projects: Project[] = [
     },
     tags: ["Android", "ADB", "Go", "Python", "Rust", "Kotlin"],
     cover: "dots",
-    image: "/images/android-lab.webp",
-    imageAlt: "Cutaway of an Android phone showing glowing orange circuitry, chips and battery layers",
+    image: "/images/anlr-poster-wide.webp",
+    imageAlt: "ANLR poster — a phone taken apart in layers over its ARM64 CPU: Linux, running native on Android",
+    gallery: [
+      { src: "/images/devicelab-poster.webp", alt: "DEVH DeviceLab poster — an Android phone torn down over a diagnostics lab", caption: "DEVH DeviceLab — Every device has a story" },
+      { src: "/images/androlink-poster.webp", alt: "AndroLink poster — a Linux laptop bridging four Android phones under a glowing globe", caption: "AndroLink — One interface, every device" },
+      { src: "/images/anlr-poster.webp", alt: "ANLR poster — a phone in exploded layers above its ARM64 CPU, Android and Debian linked", caption: "ANLR — Linux, running native" },
+      { src: "/images/androlink-wide.webp", alt: "AndroLink wide poster — laptop terminal connected to four Android devices", caption: "AndroLink — Connect · Control · Automate", wide: true },
+    ],
     links: [
       { label: "DeviceLab — GitHub", href: "https://github.com/z3nGENZ/devh-devicelab" },
       { label: "ANLR — GitHub", href: "https://github.com/z3nGENZ/Android-Native-Linux-Runtime" },
@@ -99,8 +105,11 @@ export const projects: Project[] = [
     },
     tags: ["C", "CMake", "systemd", "Linux", "Automation"],
     cover: "diag",
-    image: "/images/linux-eng.webp",
-    imageAlt: "Motherboard and CPU die from above with glowing orange circuit traces on black silicon",
+    image: "/images/cpu-glow.webp",
+    imageAlt: "A CPU package glowing with orange data streams — hardware running at full speed",
+    gallery: [
+      { src: "/images/hardware-exploded.webp", alt: "Exploded view of PC hardware — GPU, CPU, RAM and motherboard separated in layers", caption: "The machine, taken apart — hardware is the material", wide: true },
+    ],
     links: [
       { label: "Hardware Intelligence — GitHub", href: "https://github.com/z3nGENZ/linux-hardware-intelligence" },
     ],

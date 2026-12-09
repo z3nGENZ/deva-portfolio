@@ -94,6 +94,33 @@ export default function ProjectsPage() {
               </div>
             </div>
           </div>
+              {project.gallery && (
+                <div className="mt-14" data-reveal>
+                  <h3 className="label mb-5">Field Artwork — Official Posters</h3>
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {project.gallery.map((img) => (
+                      <figure
+                        key={img.src}
+                        className={`border border-line bg-carbon ${img.wide ? "sm:col-span-2 lg:col-span-3" : ""}`}
+                      >
+                        <div className={img.wide ? "aspect-[16/9]" : "aspect-[4/5]"}>
+                          {/* eslint-disable-next-line @next/next/no-img-element -- static export artwork */}
+                          <img
+                            src={img.src}
+                            alt={img.alt}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                        <figcaption className="border-t border-line px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-fog">
+                          {img.caption}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              )}
         </article>
       ))}
     </div>
