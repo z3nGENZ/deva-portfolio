@@ -1,26 +1,259 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-void: #0a0a0b;
+  --color-carbon: #121214;
+  --color-panel: #17171a;
+  --color-bone: #f2f0ea;
+  --color-fog: #a7a49a;
+  --color-smoke: #8a877e;
+  --color-signal: #ff5310;
+  --color-line: rgba(242, 240, 234, 0.14);
+  --color-line-strong: rgba(242, 240, 234, 0.32);
+  --font-display: var(--font-space), "Space Grotesk", sans-serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-void);
+  scroll-behavior: smooth;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-void);
+  color: var(--color-bone);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-void);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2c30;
+  border: 2px solid var(--color-void);
+  border-radius: 8px;
+}
+
+/* Custom cursor takes over on precise pointers only */
+@media (pointer: fine) {
+  body.cursor-on,
+  body.cursor-on a,
+  body.cursor-on button,
+  body.cursor-on input,
+  body.cursor-on textarea,
+  body.cursor-on select,
+  body.cursor-on label {
+    cursor: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-line-strong);
+  outline-offset: 3px;
+}
+
+/* ---------- shared atoms ---------- */
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-smoke);
+}
+.label-accent {
+  color: var(--color-signal);
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(242, 240, 234, 0.4);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--color-line);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* film grain, kept whisper-quiet */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* marquee ticker */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+
+/* scroll hint line */
+@keyframes scroll-drip {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.scroll-drip {
+  animation: scroll-drip 2.2s var(--ease-out) infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+/* project cover art — monochrome pattern treatments, one accent */
+.cover-grid {
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.cover-dots {
+  background-image: radial-gradient(rgba(242, 240, 234, 0.22) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+.cover-rings {
+  background-image: repeating-radial-gradient(
+    circle at 78% 30%,
+    transparent 0 34px,
+    var(--color-line) 34px 35px
+  );
+}
+.cover-diag {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 26px,
+    var(--color-line) 26px 27px
+  );
+}
+.cover-scan {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 10px,
+    rgba(242, 240, 234, 0.07) 10px 11px
+  );
+}
+
+/* hover distortion for project covers: two layers shear apart */
+.distort {
+  position: relative;
+  overflow: hidden;
+}
+.distort .distort-b {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+.group:hover .distort .distort-a,
+.group:focus-within .distort .distort-a {
+  transform: scale(1.045);
+}
+.group:hover .distort .distort-b,
+.group:focus-within .distort .distort-b {
+  opacity: 0.35;
+  transform: translate(10px, -6px) scale(1.06);
+  filter: hue-rotate(40deg) saturate(2);
+}
+.distort .distort-a,
+.distort .distort-b {
+  transition: transform 0.7s var(--ease-out), opacity 0.7s var(--ease-out);
+}
+
+/* form fields */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--color-line);
+  color: var(--color-bone);
+  padding: 14px 16px;
+  font-size: 16px;
+  transition: border-color 0.2s ease;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-line-strong);
+}
+.field::placeholder {
+  color: var(--color-smoke);
+}
+
+input[type="range"] {
+  accent-color: var(--color-signal);
+}
+
+/* reduced motion: everything settles */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .scroll-drip,
+  .pulse-dot {
+    animation: none;
+  }
+  .distort .distort-a,
+  .distort .distort-b {
+    transition: none;
+  }
 }
