@@ -85,7 +85,7 @@ export default function ExperimentsPage() {
               <span>Frame {exp.index}</span>
               <span>{exp.tech}</span>
             </div>
-            <div className="border border-line frame-dots">
+            <div className="border border-line bg-carbon">
               <BuildSection label={exp.title} className="border-b border-line px-5 py-5">
                 <h2
                   id={`${exp.id}-h`}

@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, FlaskConical } from "lucide-react";
-import { ToolHero } from "@/components/tool/ToolHero";
-import { BuildSection } from "@/components/tool/BuildSection";
-import { T } from "@/components/tool/T";
+import Hero from "@/components/hero/Hero";
 import ProjectsSection from "@/components/projects/ProjectsSection";
 import GithubSection from "@/components/github/GithubSection";
 import Magnetic from "@/components/transitions/Magnetic";
@@ -36,28 +34,20 @@ function SectionHead({
   note: string;
 }) {
   return (
-    <BuildSection label={title} className="mb-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="flex items-baseline gap-4 font-display text-4xl font-bold uppercase tracking-tight text-bone md:text-6xl">
-          <span className="font-mono text-sm font-medium text-signal" data-b="fade" data-label="Index" data-o="1">
-            {index}
-          </span>
-          <span data-b="type" data-label="Heading" data-o="2">
-            <T s={title} />
-          </span>
-        </h2>
-        <span className="label" data-b="fade" data-label="Note" data-o="3">
-          {note}
-        </span>
-      </div>
-    </BuildSection>
+    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+      <h2 className="flex items-baseline gap-4 font-display text-4xl font-bold uppercase tracking-tight text-bone md:text-6xl">
+        <span className="font-mono text-sm font-medium text-signal">{index}</span>
+        <span>{title}</span>
+      </h2>
+      <span className="label">{note}</span>
+    </div>
   );
 }
 
 export default function Home() {
   return (
     <>
-      <ToolHero />
+      <Hero />
 
       {/* ticker */}
       <div className="hairline-t hairline-b overflow-hidden py-4" aria-hidden="true" data-label="Specialties">
@@ -75,7 +65,7 @@ export default function Home() {
         <div id="work-h" className="sr-only">
           Selected projects
         </div>
-        <SectionHead index="01" title="Selected Work" note="Five systems, all real. Hover anything, it selects." />
+        <SectionHead index="01" title="Selected Work" note="Five systems, all real" />
         <ProjectsSection projects={projects} limit={3} />
       </section>
 
@@ -85,31 +75,20 @@ export default function Home() {
 
       {/* the lab teaser */}
       <section className="hairline-t px-5 py-24 md:px-8 md:py-36" aria-labelledby="lab-h">
-        <BuildSection label="The Lab">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="label mb-4 flex items-center gap-2" data-b="fade" data-label="Label" data-o="1">
-                <FlaskConical size={13} aria-hidden="true" /> Research Playground
-              </p>
-              <h2
-                id="lab-h"
-                className="font-display text-5xl font-bold uppercase leading-[0.9] tracking-tight text-bone md:text-8xl"
-                data-b="type"
-                data-label="Heading"
-                data-o="2"
-              >
-                <T s="The " />
-                <span className="text-outline">
-                  <T s="Lab" />
-                </span>
-              </h2>
-            </div>
-            <p className="max-w-sm leading-relaxed text-fog" data-b="fade" data-label="Paragraph" data-o="3">
-              Six small machines for playing with the web itself: particles, shaders,
-              geometry, type, physics and generative art. Every one of them runs.
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="label mb-4 flex items-center gap-2">
+              <FlaskConical size={13} aria-hidden="true" /> Research Playground
             </p>
+            <h2 id="lab-h" className="font-display text-5xl font-bold uppercase leading-[0.9] tracking-tight text-bone md:text-8xl">
+              The Lab
+            </h2>
           </div>
-        </BuildSection>
+          <p className="max-w-sm leading-relaxed text-fog">
+            Six small machines for playing with the web itself: particles, shaders,
+            geometry, type, physics and generative art. Every one of them runs.
+          </p>
+        </div>
         <ul className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {LAB_PREVIEW.map((exp) => (
             <li key={exp.n} className="bg-void" data-reveal data-label={exp.name}>

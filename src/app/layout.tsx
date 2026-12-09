@@ -5,7 +5,6 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 import "./globals.css";
 import Chrome from "@/components/navigation/Chrome";
 import Footer from "@/components/footer/Footer";
-import Cursor from "@/components/cursor/Cursor";
 import SmoothScroll from "@/components/transitions/SmoothScroll";
 import ScrollReveal from "@/components/transitions/ScrollReveal";
 
@@ -75,7 +74,6 @@ export default function RootLayout({
           Skip to content
         </a>
         <SmoothScroll />
-        <Cursor />
         <Chrome />
         <ScrollReveal />
         <main id="main">{children}</main>
